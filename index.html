@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HANEUL.LEE — 서비스 기획자 이하늘 포트폴리오</title>
+  <meta name="description" content="비즈니스 문제를 데이터와 AI로 해결하는 서비스 기획자 이하늘의 포트폴리오입니다." />
+
+  <!-- Google Fonts: Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Pretendard Webfont CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#7C3AED',   // Violet Purple
+              dark: '#6D28D9',
+              light: '#F5F3FF',
+              border: '#DDD6FE',
+            },
+            roseaccent: {
+              DEFAULT: '#EC4899',   // Vibrant Pink
+              dark: '#DB2777',
+              light: '#FDF2F8',
+              border: '#FBCFE8',
+            },
+            ink: {
+              DEFAULT: '#0F172A',
+              sub: '#334155',
+              muted: '#475569',
+              light: '#94A3B8',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'Inter', 'sans-serif'],
+            display: ['Inter', 'Pretendard', 'Noto Sans KR', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Container Measure */
+    .editorial-container {
+      width: 100%;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .editorial-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    /* Subtle Pink-Purple Editorial Dot Pattern */
+    .editorial-dots {
+      background-image: radial-gradient(#E9D5FF 1.1px, transparent 1.1px);
+      background-size: 16px 16px;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Modal Overlay & Panel Transition */
+    .modal-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(14px) scale(0.985);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Toast Transition */
+    .toast-box {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body class="bg-white text-ink selection:bg-roseaccent selection:text-white">
+
+  <!-- =========================================================
+       1. TOP NAVIGATION
+  ========================================================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-b border-purple-100">
+    <div class="editorial-container h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="smooth-scroll font-display font-bold text-base sm:text-lg tracking-tight text-ink flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-brand to-roseaccent transition-transform duration-300 group-hover:scale-125"></span>
+        <span>HANEUL<span class="text-roseaccent">.</span>LEE</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link smooth-scroll text-sm font-medium text-ink-muted hover:text-brand transition-colors">About</a>
+        <a href="#projects" class="nav-link smooth-scroll text-sm font-medium text-ink-muted hover:text-brand transition-colors">Projects</a>
+        <a href="#experience" class="nav-link smooth-scroll text-sm font-medium text-ink-muted hover:text-brand transition-colors">Experience</a>
+        <a href="#contact" class="nav-link smooth-scroll text-sm font-medium text-ink-muted hover:text-brand transition-colors">Contact</a>
+        <span class="h-4 w-px bg-purple-100" aria-hidden="true"></span>
+        <a href="#contact" class="smooth-scroll inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-brand to-roseaccent text-white text-xs font-semibold hover:from-brand-dark hover:to-roseaccent-dark transition-all">
+          채용 문의
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button (Hamburger) -->
+      <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 -mr-2 text-ink hover:text-brand transition-colors cursor-pointer">
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-purple-100 px-6 py-4 space-y-1">
+      <a href="#about" class="mobile-nav-link smooth-scroll block py-2.5 text-sm font-medium text-ink-muted hover:text-brand border-b border-purple-50">About</a>
+      <a href="#projects" class="mobile-nav-link smooth-scroll block py-2.5 text-sm font-medium text-ink-muted hover:text-brand border-b border-purple-50">Projects</a>
+      <a href="#experience" class="mobile-nav-link smooth-scroll block py-2.5 text-sm font-medium text-ink-muted hover:text-brand border-b border-purple-50">Experience</a>
+      <a href="#contact" class="mobile-nav-link smooth-scroll block py-2.5 text-sm font-medium text-ink-muted hover:text-brand">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION (Large Applicant Name + Character Photo Slot)
+    ========================================================= -->
+    <section id="hero" class="pt-28 pb-24 md:pt-36 md:pb-32 border-b border-purple-100 bg-gradient-to-b from-white via-white to-roseaccent-light/30">
+      <div class="editorial-container">
+        <!-- Top Meta Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-purple-100">
+          <div class="inline-flex items-center gap-2.5 text-xs font-semibold text-ink-muted">
+            <span class="w-2 h-2 rounded-full bg-roseaccent"></span>
+            <span class="font-display tracking-wider uppercase text-brand">Portfolio 2026</span>
+            <span class="text-purple-200">|</span>
+            <span>Service Planner</span>
+          </div>
+          <span class="text-xs font-medium text-ink-muted">즉시 합류 가능 · Seoul, KR</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Headline & Prominent Name -->
+          <div class="lg:col-span-7">
+            <!-- Large Applicant Name Lockup -->
+            <div class="mb-6">
+              <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-roseaccent mb-2">
+                Applicant Name
+              </p>
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <span class="text-5xl sm:text-6xl md:text-[4.25rem] font-extrabold tracking-[-0.04em] leading-none bg-gradient-to-r from-brand via-purple-600 to-roseaccent bg-clip-text text-transparent">
+                  이하늘
+                </span>
+                <span class="font-display text-sm sm:text-base font-bold tracking-widest uppercase text-ink-muted border border-purple-200 bg-brand-light px-3 py-1 rounded-full">
+                  Haneul Lee
+                </span>
+              </div>
+            </div>
+
+            <!-- Slogan -->
+            <h1 class="text-2xl sm:text-3xl md:text-[2.15rem] font-bold text-ink leading-[1.34] tracking-[-0.025em] mb-6">
+              비즈니스 문제를 데이터와 AI로 해결하는<br class="hidden sm:inline" />
+              <span class="text-brand">서비스 기획자</span> 이하늘입니다.
+            </h1>
+
+            <p class="text-base sm:text-lg text-ink-muted leading-[1.75] max-w-xl mb-8">
+              사용자 여정 속 이탈 원인을 정량 데이터로 포착하고,
+              생성형 AI 기반의 빠른 프로토타이핑으로 <strong class="font-semibold text-ink underline decoration-roseaccent/40 decoration-2 underline-offset-4">측정 가능한 비즈니스 임팩트</strong>를 만들어냅니다.
+            </p>
+
+            <!-- 3 Core Keyword Badges -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-10">
+              <span class="px-3.5 py-1.5 rounded-md bg-brand-light text-brand border border-brand-border text-sm font-semibold">
+                #서비스기획
+              </span>
+              <span class="px-3.5 py-1.5 rounded-md bg-roseaccent-light text-roseaccent-dark border border-roseaccent-border text-sm font-semibold">
+                #AI워크플로우
+              </span>
+              <span class="px-3.5 py-1.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200 text-sm font-semibold">
+                #데이터분석
+              </span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="#projects" class="smooth-scroll inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-gradient-to-r from-brand to-roseaccent text-white text-sm font-semibold hover:from-brand-dark hover:to-roseaccent-dark transition-all">
+                대표 프로젝트 살펴보기
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </a>
+              <a href="#contact" class="smooth-scroll inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white text-ink border border-purple-200 text-sm font-semibold hover:border-roseaccent hover:text-roseaccent-dark transition-colors">
+                커피챗 / 면접 제안하기
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Character Portrait Upload Card + Key Performance -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Character Photo Card -->
+            <div class="border border-purple-200 rounded-2xl p-4 bg-white">
+              <div class="flex items-center justify-between mb-3 px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-gradient-to-r from-brand to-roseaccent"></span>
+                  <span class="font-display text-[11px] font-bold uppercase tracking-widest text-ink-muted">Character Profile</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="reset-photo-btn" type="button" class="hidden text-[11px] font-semibold text-ink-light hover:text-roseaccent-dark transition-colors cursor-pointer">
+                    초기화
+                  </button>
+                  <label for="profile-upload" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-roseaccent-light text-roseaccent-dark border border-roseaccent-border text-[11px] font-semibold hover:bg-roseaccent hover:text-white transition-colors cursor-pointer">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    사진 올리기
+                  </label>
+                  <input id="profile-upload" type="file" accept="image/*" class="hidden" />
+                </div>
+              </div>
+
+              <!-- Portrait Frame (Supports Drag & Drop + Click to Upload + profile.png auto-load) -->
+              <div id="portrait-dropzone" class="relative h-72 sm:h-80 w-full rounded-xl border border-purple-100 bg-gradient-to-b from-purple-50/60 via-white to-roseaccent-light/50 overflow-hidden flex items-center justify-center group cursor-pointer" title="클릭하거나 이미지를 끌어다 놓아 내 캐릭터 사진을 등록하세요">
+                <!-- Uploaded / Local Image -->
+                <img id="profile-image" src="profile.png" alt="이하늘 캐릭터 프로필 사진" class="hidden w-full h-full object-contain object-center bg-white" />
+
+                <!-- Fallback Editorial Character Illustration (Shown until user uploads photo or places profile.png) -->
+                <div id="profile-placeholder" class="flex flex-col items-center justify-center text-center px-6 py-4">
+                  <!-- Custom Illustrated Character Avatar SVG matching user's persona -->
+                  <svg class="w-40 h-44 drop-shadow-sm" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Soft Pink/Purple Backdrop Circle -->
+                    <circle cx="90" cy="96" r="72" fill="url(#avatarBg)" />
+                    <!-- Hair Back (Bob cut) -->
+                    <path d="M46 84C44 50 64 30 90 30C116 30 136 50 134 84C133 102 140 116 144 122C132 128 124 126 118 122H62C56 126 48 128 36 122C40 116 47 102 46 84Z" fill="#1E1B2E"/>
+                    <!-- Blazer & Inner Top -->
+                    <path d="M40 190C43 154 62 140 90 140C118 140 137 154 140 190H40Z" fill="#232B4E"/>
+                    <path d="M74 140L90 176L106 140H74Z" fill="#FFFFFF"/>
+                    <!-- Lapels -->
+                    <path d="M70 140L84 176L63 166L70 140Z" fill="#1A213D"/>
+                    <path d="M110 140L96 176L117 166L110 140Z" fill="#1A213D"/>
+                    <!-- Lapel Mic -->
+                    <circle cx="110" cy="162" r="3" fill="#0F172A"/>
+                    <path d="M110 165V170" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
+                    <!-- Neck -->
+                    <rect x="81" y="122" width="18" height="22" rx="8" fill="#FCD5C5"/>
+                    <!-- Face -->
+                    <path d="M56 82C56 58 70 44 90 44C110 44 124 58 124 82C124 106 110 126 90 126C70 126 56 106 56 82Z" fill="#FFE0D1"/>
+                    <!-- Cheek Blush -->
+                    <ellipse cx="68" cy="96" rx="6" ry="3.5" fill="#F472B6" fill-opacity="0.35"/>
+                    <ellipse cx="112" cy="96" rx="6" ry="3.5" fill="#F472B6" fill-opacity="0.35"/>
+                    <!-- Bangs -->
+                    <path d="M53 76C54 50 72 38 92 38C112 38 126 52 127 74C116 62 104 54 94 52C82 64 68 70 53 76Z" fill="#1E1B2E"/>
+                    <!-- Eyes -->
+                    <circle cx="74" cy="84" r="5" fill="#2E1A16"/>
+                    <circle cx="75.5" cy="82.5" r="1.6" fill="#FFFFFF"/>
+                    <circle cx="106" cy="84" r="5" fill="#2E1A16"/>
+                    <circle cx="107.5" cy="82.5" r="1.6" fill="#FFFFFF"/>
+                    <!-- Round Glasses -->
+                    <circle cx="74" cy="84" r="12.5" stroke="#334155" stroke-width="2.2"/>
+                    <circle cx="106" cy="84" r="12.5" stroke="#334155" stroke-width="2.2"/>
+                    <path d="M86.5 83.5C88.5 81.5 91.5 81.5 93.5 83.5" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Smile -->
+                    <path d="M80 105C85 110 95 110 100 105" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Hand & Pen -->
+                    <path d="M72 174C72 168 79 164 87 166L96 170C99 172 99 178 94 180L78 182C74 182 72 178 72 174Z" fill="#FFE0D1"/>
+                    <path d="M86 174L114 156" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M114 156L119 153" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+                    <defs>
+                      <linearGradient id="avatarBg" x1="25" y1="30" x2="155" y2="165" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#F5F3FF"/>
+                        <stop offset="1" stop-color="#FCE7F3"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <p class="text-xs font-semibold text-brand mt-1 group-hover:text-roseaccent-dark transition-colors">
+                    여기를 클릭해 내 캐릭터 사진을 올려주세요
+                  </p>
+                  <p class="text-[11px] text-ink-light mt-0.5">
+                    PNG, JPG 파일 선택 또는 드래그 앤 드롭 지원
+                  </p>
+                </div>
+
+                <!-- Hover Upload Hint Overlay when Image is Active -->
+                <div id="portrait-hover-overlay" class="hidden absolute inset-0 bg-purple-950/40 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-4 py-2 rounded-lg bg-white text-ink text-xs font-bold shadow-sm">
+                    다른 사진으로 변경하기
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Key Performance Dossier -->
+            <div class="border border-purple-200 rounded-xl p-5 bg-gradient-to-br from-brand-light/60 via-white to-roseaccent-light/60">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-purple-100">
+                <span class="font-display text-[11px] font-bold uppercase tracking-widest text-brand">Key Performance</span>
+                <span class="font-display text-[11px] font-bold text-roseaccent-dark">총 경력 1년 6개월</span>
+              </div>
+              <dl class="grid grid-cols-3 gap-2 text-center">
+                <div class="px-1">
+                  <dd class="font-display text-xl sm:text-2xl font-extrabold text-brand tabular-nums">32%↓</dd>
+                  <dt class="text-[11px] text-ink-muted mt-0.5">이탈률 감소</dt>
+                </div>
+                <div class="px-1 border-x border-purple-100">
+                  <dd class="font-display text-xl sm:text-2xl font-extrabold text-roseaccent-dark tabular-nums">2,400명</dd>
+                  <dt class="text-[11px] text-ink-muted mt-0.5">AI 챗봇 유저</dt>
+                </div>
+                <div class="px-1">
+                  <dd class="font-display text-xl sm:text-2xl font-extrabold text-brand tabular-nums">45%↓</dd>
+                  <dt class="text-[11px] text-ink-muted mt-0.5">노쇼율 감소</dt>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT SECTION
+    ========================================================= -->
+    <section id="about" class="py-24 md:py-32 border-b border-purple-100 bg-white">
+      <div class="editorial-container">
+        <!-- Section Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-12 border-b border-purple-100">
+          <div class="lg:col-span-7">
+            <p class="font-display text-xs font-bold uppercase tracking-widest text-roseaccent mb-3">01 / About &amp; Strengths</p>
+            <h2 class="text-2xl sm:text-3xl md:text-[2.1rem] font-extrabold text-ink leading-[1.3] tracking-[-0.025em]">
+              문제를 구조화하고 실행으로 증명하는<br class="hidden sm:inline" />
+              3가지 핵심 직무 강점
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base text-ink-muted leading-[1.7]">
+              기획은 가정에서 출발해 지표로 완성됩니다. 사용자 데이터 분석부터 AI 프로토타이핑, 유관 부서가 바로 이해하는 문서화까지 제품 생애주기 전반을 주도합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Strength Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+          <!-- Strength 1 -->
+          <article class="reveal group bg-white border border-purple-100 rounded-xl p-8 hover:border-brand transition-colors duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-50">
+                <div class="w-10 h-10 rounded-lg border border-purple-200 bg-brand-light text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-white group-hover:border-brand transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs font-bold tracking-wider text-roseaccent tabular-nums">01</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-ink leading-snug mb-3.5 group-hover:text-brand transition-colors">
+                사용자 여정 분석 기반 UX 개선 기획
+              </h3>
+              <p class="text-sm text-ink-muted leading-[1.75]">
+                GA4 이벤트 데이터와 고객 여정 지도를 교차 분석해 핵심 이탈 병목을 찾아냅니다. 사용자의 인지 부하를 줄이는 정보 구조(IA) 재설계로 전환율과 과업 완료율을 끌어올립니다.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-purple-50 flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-brand bg-brand-light px-2.5 py-1 rounded">고객 여정 지도</span>
+              <span class="text-xs font-medium text-roseaccent-dark bg-roseaccent-light px-2.5 py-1 rounded">퍼널 분석</span>
+              <span class="text-xs font-medium text-ink-sub bg-slate-100 px-2.5 py-1 rounded">IA·UX 설계</span>
+            </div>
+          </article>
+
+          <!-- Strength 2 -->
+          <article class="reveal group bg-white border border-purple-100 rounded-xl p-8 hover:border-roseaccent transition-colors duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-50">
+                <div class="w-10 h-10 rounded-lg border border-roseaccent-border bg-roseaccent-light text-roseaccent-dark flex items-center justify-center group-hover:bg-roseaccent group-hover:text-white group-hover:border-roseaccent transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs font-bold tracking-wider text-brand tabular-nums">02</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-ink leading-snug mb-3.5 group-hover:text-roseaccent-dark transition-colors">
+                생성형 AI를 활용한 프로토타이핑 및 업무 자동화
+              </h3>
+              <p class="text-sm text-ink-muted leading-[1.75]">
+                Google AI Studio를 활용한 프롬프트 설계와 MVP PoC 검증으로 개발 리소스 투입 전 가설을 빠르게 테스트합니다. 반복적인 고객 응대·알림 업무를 자동화 워크플로우로 전환합니다.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-purple-50 flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-roseaccent-dark bg-roseaccent-light px-2.5 py-1 rounded">AI 프로토타이핑</span>
+              <span class="text-xs font-medium text-brand bg-brand-light px-2.5 py-1 rounded">업무 자동화</span>
+              <span class="text-xs font-medium text-ink-sub bg-slate-100 px-2.5 py-1 rounded">MVP 검증</span>
+            </div>
+          </article>
+
+          <!-- Strength 3 -->
+          <article class="reveal group bg-white border border-purple-100 rounded-xl p-8 hover:border-brand transition-colors duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-50">
+                <div class="w-10 h-10 rounded-lg border border-purple-200 bg-brand-light text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-white group-hover:border-brand transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs font-bold tracking-wider text-roseaccent tabular-nums">03</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-ink leading-snug mb-3.5 group-hover:text-brand transition-colors">
+                유관 부서와 명확히 소통하는 지표 중심 문서화
+              </h3>
+              <p class="text-sm text-ink-muted leading-[1.75]">
+                디자이너와 개발자가 엣지 케이스 없이 구현할 수 있도록 명확한 요구사항 정의서(PRD), 정책서, Figma 와이어프레임을 작성합니다. 모든 의사결정에 목표 KPI를 명시합니다.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-purple-50 flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-brand bg-brand-light px-2.5 py-1 rounded">PRD·정책서</span>
+              <span class="text-xs font-medium text-roseaccent-dark bg-roseaccent-light px-2.5 py-1 rounded">와이어프레임</span>
+              <span class="text-xs font-medium text-ink-sub bg-slate-100 px-2.5 py-1 rounded">지표 기반 협업</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PROJECTS SECTION
+    ========================================================= -->
+    <section id="projects" class="py-24 md:py-32 border-b border-purple-100 bg-gradient-to-b from-purple-50/40 to-roseaccent-light/30">
+      <div class="editorial-container">
+        <!-- Section Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-12 border-b border-purple-200/70">
+          <div class="lg:col-span-7">
+            <p class="font-display text-xs font-bold uppercase tracking-widest text-roseaccent mb-3">02 / Featured Projects</p>
+            <h2 class="text-2xl sm:text-3xl md:text-[2.1rem] font-extrabold text-ink leading-[1.3] tracking-[-0.025em]">
+              데이터와 AI로 문제를 해결한<br class="hidden sm:inline" />
+              대표 프로젝트
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base text-ink-muted leading-[1.7]">
+              핵심 지표와 결과 중심으로 요약했습니다. 각 카드나 <strong class="font-semibold text-ink">'상세 보기'</strong>를 클릭해 상세 기획 리포트를 확인해 보세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Project Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+          <!-- Project 1 -->
+          <article data-project-card="0" class="project-card reveal group cursor-pointer bg-white border border-purple-100 rounded-xl overflow-hidden flex flex-col justify-between hover:border-brand transition-colors duration-300">
+            <div>
+              <!-- Safe Editorial Graphic & Metric Header -->
+              <div class="relative h-52 bg-gradient-to-br from-brand-light/70 via-white to-roseaccent-light/70 editorial-dots border-b border-purple-100 p-7 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded bg-white border border-purple-200 text-[11px] font-semibold text-brand">UX Renewal &amp; Funnel</span>
+                  <span class="font-display text-[11px] font-bold tracking-wider text-roseaccent tabular-nums">CASE 01</span>
+                </div>
+
+                <div class="flex items-end justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-medium text-ink-muted mb-1">핵심 성과</p>
+                    <p class="font-display text-4xl font-extrabold text-ink tracking-tight tabular-nums leading-none">
+                      32<span class="text-roseaccent text-xl font-bold ml-0.5">%↓</span>
+                    </p>
+                    <p class="text-xs font-semibold text-ink-sub mt-1.5">이탈률 감소 · 완료율 1.8배</p>
+                  </div>
+
+                  <!-- Minimal Trend Improvement SVG -->
+                  <svg class="w-24 h-14 text-brand shrink-0" viewBox="0 0 100 56" fill="none" aria-hidden="true">
+                    <line x1="0" y1="52" x2="100" y2="52" stroke="#E9D5FF" stroke-width="1"/>
+                    <path d="M4 46 L26 38 L48 41 L72 19 L94 7" stroke="url(#lineGrad1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="94" cy="7" r="3.5" fill="#EC4899"/>
+                    <path d="M4 46 L26 38 L48 41 L72 19 L94 7 L94 52 L4 52 Z" fill="#7C3AED" fill-opacity="0.08"/>
+                    <defs>
+                      <linearGradient id="lineGrad1" x1="4" y1="46" x2="94" y2="7" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#7C3AED"/>
+                        <stop offset="1" stop-color="#EC4899"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-8">
+                <h3 class="text-xl font-bold text-ink leading-snug mb-3 group-hover:text-brand transition-colors">
+                  2030 청년 취업 지원 플랫폼 리뉴얼 기획
+                </h3>
+                <p class="text-xs font-semibold text-roseaccent-dark mb-4">
+                  이탈률 32% 감소 · 완료율 1.8배 상승
+                </p>
+                <p class="text-sm text-ink-muted leading-[1.75]">
+                  복잡한 신청 단계와 분산된 공고 탐색 구조로 인해 발생하던 중도 이탈을 GA4 퍼널 분석으로 진단하고, 맞춤형 단계 축소 UX를 설계했습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-8 pb-8 pt-4 border-t border-purple-50 flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-ink-light truncate">Figma · GA4 · Notion</span>
+              <button type="button" data-project="0" class="open-project-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-purple-200 bg-white text-ink text-xs font-semibold group-hover:bg-gradient-to-r group-hover:from-brand group-hover:to-roseaccent group-hover:text-white group-hover:border-transparent transition-all cursor-pointer">
+                상세 보기
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-project-card="1" class="project-card reveal group cursor-pointer bg-white border border-purple-100 rounded-xl overflow-hidden flex flex-col justify-between hover:border-roseaccent transition-colors duration-300">
+            <div>
+              <!-- Safe Editorial Graphic & Metric Header -->
+              <div class="relative h-52 bg-gradient-to-br from-roseaccent-light/70 via-white to-brand-light/70 editorial-dots border-b border-purple-100 p-7 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded bg-white border border-roseaccent-border text-[11px] font-semibold text-roseaccent-dark">AI Product MVP</span>
+                  <span class="font-display text-[11px] font-bold tracking-wider text-brand tabular-nums">CASE 02</span>
+                </div>
+
+                <div class="flex items-end justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-medium text-ink-muted mb-1">핵심 성과</p>
+                    <p class="font-display text-4xl font-extrabold text-ink tracking-tight tabular-nums leading-none">
+                      2,400<span class="text-brand text-xl font-bold ml-0.5">명</span>
+                    </p>
+                    <p class="text-xs font-semibold text-ink-sub mt-1.5">초기 사용자 · 만족도 4.7점</p>
+                  </div>
+
+                  <!-- Minimal Bar Growth SVG -->
+                  <svg class="w-24 h-14 shrink-0" viewBox="0 0 100 56" fill="none" aria-hidden="true">
+                    <line x1="0" y1="52" x2="100" y2="52" stroke="#E9D5FF" stroke-width="1"/>
+                    <rect x="10" y="36" width="14" height="16" rx="2" fill="#7C3AED" fill-opacity="0.25"/>
+                    <rect x="34" y="28" width="14" height="24" rx="2" fill="#9333EA" fill-opacity="0.45"/>
+                    <rect x="58" y="18" width="14" height="34" rx="2" fill="#DB2777" fill-opacity="0.7"/>
+                    <rect x="82" y="6" width="14" height="46" rx="2" fill="#EC4899"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-8">
+                <h3 class="text-xl font-bold text-ink leading-snug mb-3 group-hover:text-roseaccent-dark transition-colors">
+                  AI 기반 학습 코칭 챗봇 MVP 설계 및 런칭
+                </h3>
+                <p class="text-xs font-semibold text-brand mb-4">
+                  초기 사용자 2,400명 확보 · 만족도 4.7점
+                </p>
+                <p class="text-sm text-ink-muted leading-[1.75]">
+                  학습 계획 수립과 동기 부여에 어려움을 겪는 수험생·취준생을 위해 개인별 진도 진단 및 맞춤 피드백을 제공하는 AI 챗봇 MVP를 기획·출시했습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-8 pb-8 pt-4 border-t border-purple-50 flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-ink-light truncate">Google AI Studio · Figma</span>
+              <button type="button" data-project="1" class="open-project-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-purple-200 bg-white text-ink text-xs font-semibold group-hover:bg-gradient-to-r group-hover:from-brand group-hover:to-roseaccent group-hover:text-white group-hover:border-transparent transition-all cursor-pointer">
+                상세 보기
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-project-card="2" class="project-card reveal group cursor-pointer bg-white border border-purple-100 rounded-xl overflow-hidden flex flex-col justify-between hover:border-brand transition-colors duration-300 md:col-span-2 lg:col-span-1">
+            <div>
+              <!-- Safe Editorial Graphic & Metric Header -->
+              <div class="relative h-52 bg-gradient-to-br from-brand-light/70 via-white to-roseaccent-light/70 editorial-dots border-b border-purple-100 p-7 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded bg-white border border-purple-200 text-[11px] font-semibold text-brand">Workflow Automation</span>
+                  <span class="font-display text-[11px] font-bold tracking-wider text-roseaccent tabular-nums">CASE 03</span>
+                </div>
+
+                <div class="flex items-end justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-medium text-ink-muted mb-1">핵심 성과</p>
+                    <p class="font-display text-4xl font-extrabold text-ink tracking-tight tabular-nums leading-none">
+                      45<span class="text-roseaccent text-xl font-bold ml-0.5">%↓</span>
+                    </p>
+                    <p class="text-xs font-semibold text-ink-sub mt-1.5">매장 예약 노쇼율 감소</p>
+                  </div>
+
+                  <!-- Minimal Automation Concentric Graphic SVG -->
+                  <svg class="w-24 h-14 shrink-0" viewBox="0 0 100 56" fill="none" aria-hidden="true">
+                    <circle cx="56" cy="28" r="22" stroke="#7C3AED" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle cx="56" cy="28" r="14" stroke="#EC4899" stroke-opacity="0.65" stroke-width="1.5"/>
+                    <circle cx="56" cy="28" r="6" fill="#7C3AED"/>
+                    <line x1="16" y1="28" x2="34" y2="28" stroke="#EC4899" stroke-width="1.2"/>
+                    <circle cx="16" cy="28" r="2.5" fill="#EC4899"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-8">
+                <h3 class="text-xl font-bold text-ink leading-snug mb-3 group-hover:text-brand transition-colors">
+                  소상공인 매장 예약 알림 자동화 서비스 기획
+                </h3>
+                <p class="text-xs font-semibold text-roseaccent-dark mb-4">
+                  노쇼율 45% 감소 · 운영 공수 대폭 단축
+                </p>
+                <p class="text-sm text-ink-muted leading-[1.75]">
+                  수기 예약 확인으로 매출 손실을 겪던 1인·소형 매장을 대상으로, 시점별 리마인드 및 원클릭 일정 변경을 지원하는 자동화 알림 서비스를 기획했습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-8 pb-8 pt-4 border-t border-purple-50 flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-ink-light truncate">Notion · Slack · AI Studio</span>
+              <button type="button" data-project="2" class="open-project-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-purple-200 bg-white text-ink text-xs font-semibold group-hover:bg-gradient-to-r group-hover:from-brand group-hover:to-roseaccent group-hover:text-white group-hover:border-transparent transition-all cursor-pointer">
+                상세 보기
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. EXPERIENCE & TOOLS SECTION
+    ========================================================= -->
+    <section id="experience" class="py-24 md:py-32 border-b border-purple-100 bg-white">
+      <div class="editorial-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+          <!-- Left: Experience (2 items) -->
+          <div class="lg:col-span-7 reveal">
+            <div class="pb-8 mb-10 border-b border-purple-100">
+              <p class="font-display text-xs font-bold uppercase tracking-widest text-roseaccent mb-3">03 / Experience</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-[-0.025em]">
+                제품의 성장을 이끈 실무 및 리딩 경험
+              </h2>
+            </div>
+
+            <div class="space-y-10">
+              <!-- Experience 1 -->
+              <article class="border border-purple-100 rounded-xl p-7 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-purple-50">
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-ink">IT 스타트업 서비스 기획 인턴</h3>
+                    <p class="text-sm font-medium text-ink-muted mt-1">프로덕트팀 · 서비스 기획</p>
+                  </div>
+                  <span class="font-display text-xs font-semibold text-brand bg-brand-light border border-brand-border px-3 py-1 rounded-md tabular-nums">
+                    6개월
+                  </span>
+                </div>
+                <ul class="space-y-2.5 text-sm text-ink-muted leading-[1.7]">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-roseaccent font-bold mt-0.5">—</span>
+                    <span>신규 기능 요구사항 정의서(PRD), 정책서 및 Figma 기반 화면 설계서(SB) 작성으로 <strong class="font-semibold text-ink">개발·디자인 협업 프로세스 지원</strong></span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-roseaccent font-bold mt-0.5">—</span>
+                    <span>Google Analytics 4 퍼널 데이터와 VOC 분석을 통해 핵심 온보딩 구간의 <strong class="font-semibold text-ink">UX 개선안 도출 및 A/B 테스트 실행</strong></span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-roseaccent font-bold mt-0.5">—</span>
+                    <span>QA 체크리스트 설계 및 배포 후 핵심 전환 지표 모니터링 리포트 주간 발행</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Experience 2 -->
+              <article class="border border-purple-100 rounded-xl p-7 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-purple-50">
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-ink">교내 창업 동아리 PM 리드</h3>
+                    <p class="text-sm font-medium text-ink-muted mt-1">프로덕트 총괄 PM · 기획 및 운영</p>
+                  </div>
+                  <span class="font-display text-xs font-semibold text-roseaccent-dark bg-roseaccent-light border border-roseaccent-border px-3 py-1 rounded-md tabular-nums">
+                    1년
+                  </span>
+                </div>
+                <ul class="space-y-2.5 text-sm text-ink-muted leading-[1.7]">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand font-bold mt-0.5">—</span>
+                    <span>기획자·디자이너·개발자 협업 팀을 리딩하며 고객 인터뷰 기반의 <strong class="font-semibold text-ink">문제 정의 및 MVP 스펙 수립 총괄</strong></span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand font-bold mt-0.5">—</span>
+                    <span>Notion 기반 스프린트 일정 관리와 생성형 AI 프로토타이핑 워크플로우 도입으로 <strong class="font-semibold text-ink">초기 시장 검증 속도 단축</strong></span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Tools & Stack -->
+          <div class="lg:col-span-5 reveal">
+            <div class="border border-purple-100 rounded-xl p-7 sm:p-8 bg-gradient-to-b from-brand-light/50 to-roseaccent-light/40 h-full flex flex-col justify-between">
+              <div>
+                <div class="pb-6 mb-7 border-b border-purple-200/60">
+                  <p class="font-display text-xs font-bold uppercase tracking-widest text-roseaccent mb-2">Tools &amp; Stack</p>
+                  <h3 class="text-xl sm:text-2xl font-bold text-ink mb-2">실무 활용 툴</h3>
+                  <p class="text-sm text-ink-muted leading-[1.7]">
+                    화면 설계부터 문서화, 데이터 트래킹, AI 기능 검증 및 팀 커뮤니케이션까지 빈틈없이 협업하는 툴 스택입니다.
+                  </p>
+                </div>
+
+                <!-- 5 Tools List -->
+                <div class="space-y-3">
+                  <!-- Figma -->
+                  <div class="bg-white border border-purple-100 rounded-lg p-4 flex items-center gap-4 hover:border-brand transition-colors">
+                    <div class="w-10 h-10 rounded-lg border border-purple-200 bg-brand-light text-brand flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h3a3 3 0 010 6H9V3zm0 6h3a3 3 0 010 6H9V9zm0 6h3v3a3 3 0 11-3-3zm3-12h3a3 3 0 110 6h-3V3zm3 6a3 3 0 110 6 3 3 0 010-6z"/>
+                      </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-sm text-ink">Figma</span>
+                        <span class="text-[11px] font-semibold text-brand bg-brand-light px-2 py-0.5 rounded">화면 설계·UX</span>
+                      </div>
+                      <p class="text-xs text-ink-muted mt-1 truncate">와이어프레임, 스토리보드(SB) 및 인터랙티브 프로토타입</p>
+                    </div>
+                  </div>
+
+                  <!-- Notion -->
+                  <div class="bg-white border border-purple-100 rounded-lg p-4 flex items-center gap-4 hover:border-roseaccent transition-colors">
+                    <div class="w-10 h-10 rounded-lg border border-roseaccent-border bg-roseaccent-light text-roseaccent-dark flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm4 3h8m-8 4h8m-8 4h5"/>
+                      </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-sm text-ink">Notion</span>
+                        <span class="text-[11px] font-semibold text-roseaccent-dark bg-roseaccent-light px-2 py-0.5 rounded">문서화·PM</span>
+                      </div>
+                      <p class="text-xs text-ink-muted mt-1 truncate">PRD, 정책서, 스프린트 일정 관리 및 회고 아카이빙</p>
+                    </div>
+                  </div>
+
+                  <!-- Google Analytics 4 -->
+                  <div class="bg-white border border-purple-100 rounded-lg p-4 flex items-center gap-4 hover:border-brand transition-colors">
+                    <div class="w-10 h-10 rounded-lg border border-purple-200 bg-brand-light text-brand flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 1 1-4 0V5a2 2 0 0 1 2-2zm-7 6a2 2 0 0 1 2 2v8a2 2 0 1 1-4 0v-8a2 2 0 0 1 2-2zm-7 6a2 2 0 0 1 2 2v2a2 2 0 1 1-4 0v-2a2 2 0 0 1 2-2z"/>
+                      </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-sm text-ink">Google Analytics 4</span>
+                        <span class="text-[11px] font-semibold text-brand bg-brand-light px-2 py-0.5 rounded">데이터 분석</span>
+                      </div>
+                      <p class="text-xs text-ink-muted mt-1 truncate">이벤트 설계, 퍼널 이탈 구간 및 전환 지표 분석</p>
+                    </div>
+                  </div>
+
+                  <!-- Google AI Studio -->
+                  <div class="bg-white border border-purple-100 rounded-lg p-4 flex items-center gap-4 hover:border-roseaccent transition-colors">
+                    <div class="w-10 h-10 rounded-lg border border-roseaccent-border bg-roseaccent-light text-roseaccent-dark flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+                      </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-sm text-ink">Google AI Studio</span>
+                        <span class="text-[11px] font-semibold text-roseaccent-dark bg-roseaccent-light px-2 py-0.5 rounded">AI 워크플로우</span>
+                      </div>
+                      <p class="text-xs text-ink-muted mt-1 truncate">시스템 프롬프트 튜닝, AI 기능 PoC 및 자동화 테스트</p>
+                    </div>
+                  </div>
+
+                  <!-- Slack -->
+                  <div class="bg-white border border-purple-100 rounded-lg p-4 flex items-center gap-4 hover:border-brand transition-colors">
+                    <div class="w-10 h-10 rounded-lg border border-purple-200 bg-brand-light text-brand flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                      </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-sm text-ink">Slack</span>
+                        <span class="text-[11px] font-semibold text-brand bg-brand-light px-2 py-0.5 rounded">협업·알림 연동</span>
+                      </div>
+                      <p class="text-xs text-ink-muted mt-1 truncate">유관 부서 실시간 커뮤니케이션 및 지표 알림 봇 연동</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CONTACT SECTION
+    ========================================================= -->
+    <section id="contact" class="py-24 md:py-32 bg-white">
+      <div class="editorial-container">
+        <div class="reveal max-w-2xl mx-auto text-center">
+          <p class="font-display text-xs font-bold uppercase tracking-widest text-roseaccent mb-3">04 / Contact</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-ink leading-[1.28] tracking-[-0.025em] mb-5">
+            데이터와 AI로 제품의 다음 성장을<br />
+            함께 설계할 준비가 되어 있습니다.
+          </h2>
+          <p class="text-sm sm:text-base text-ink-muted leading-[1.75] mb-10">
+            채용 포지션 제안, 서비스 기획 과제 및 가벼운 커피챗 모두 환영합니다.<br class="hidden sm:inline" />
+            아래 이메일로 연락 주시면 평일 기준 24시간 이내에 회신드리겠습니다.
+          </p>
+
+          <!-- Email Copy Box -->
+          <div class="w-full sm:w-auto inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-2.5 sm:pl-6 rounded-xl border border-purple-200 bg-gradient-to-r from-brand-light/60 to-roseaccent-light/60 mb-10">
+            <div class="flex items-center justify-center gap-2.5 px-2 py-1.5 min-w-0">
+              <svg class="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              <span id="email-text" class="font-display text-base sm:text-lg font-semibold text-ink select-all break-all">haneul.lee@example.com</span>
+            </div>
+            <button id="copy-email-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-brand to-roseaccent text-white text-sm font-semibold hover:from-brand-dark hover:to-roseaccent-dark transition-all cursor-pointer shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-btn-label">이메일 복사하기</span>
+            </button>
+          </div>
+
+          <!-- External Links: Notion 포트폴리오, GitHub, LinkedIn -->
+          <div class="flex flex-wrap items-center justify-center gap-3.5">
+            <a href="https://www.notion.so/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-purple-200 bg-white text-sm font-semibold text-ink hover:border-brand hover:text-brand transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+              <span>Notion 포트폴리오</span>
+            </a>
+
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-purple-200 bg-white text-sm font-semibold text-ink hover:border-roseaccent hover:text-roseaccent-dark transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-purple-200 bg-white text-sm font-semibold text-ink hover:border-brand hover:text-brand transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="border-t border-purple-100 py-8 bg-gradient-to-r from-brand-light/40 to-roseaccent-light/40">
+    <div class="editorial-container flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-light">
+      <p class="font-display font-semibold text-ink-muted">HANEUL.LEE — Service Planner</p>
+      <p>© 2026 이하늘. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PROJECT DETAIL MODAL
+  ========================================================= -->
+  <div id="project-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" tabindex="-1">
+    <div class="modal-panel bg-white w-full max-w-2xl rounded-xl border border-purple-200 shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 sm:px-8 py-5 border-b border-purple-100 flex items-start justify-between gap-4 bg-gradient-to-r from-brand-light/60 to-roseaccent-light/60">
+        <div>
+          <span id="modal-category" class="inline-block font-display text-[11px] font-bold text-roseaccent-dark uppercase tracking-wider mb-1">Category</span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-ink leading-snug">Project Title</h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="상세 창 닫기" class="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-purple-100/70 transition-colors cursor-pointer shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-6 sm:p-8 space-y-6 overflow-y-auto">
+        <!-- Meta Info: 기간 & 담당 역할 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 border border-purple-100 rounded-lg p-4 bg-slate-50/60">
+          <div>
+            <p class="text-[11px] font-semibold text-ink-light uppercase tracking-wider mb-1">진행 기간</p>
+            <p id="modal-period" class="font-display text-sm font-bold text-ink tabular-nums"></p>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-ink-light uppercase tracking-wider mb-1">담당 역할</p>
+            <p id="modal-role" class="text-sm font-bold text-ink"></p>
+          </div>
+        </div>
+
+        <!-- 정량 성과 Highlight Strip -->
+        <div>
+          <p class="text-xs font-bold text-ink mb-2.5 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-roseaccent"></span> 정량 성과
+          </p>
+          <div id="modal-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-gradient-to-r from-brand-light to-roseaccent-light border border-purple-200 rounded-lg p-4">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+        <!-- 실행 과정 & 배운 점 -->
+        <div class="space-y-5 text-sm leading-[1.75]">
+          <div>
+            <h4 class="font-bold text-ink mb-1.5 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand"></span> 실행 과정
+            </h4>
+            <p id="modal-process" class="text-ink-muted"></p>
+          </div>
+          <div>
+            <h4 class="font-bold text-ink mb-1.5 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-roseaccent"></span> 배운 점
+            </h4>
+            <p id="modal-takeaway" class="text-ink-muted"></p>
+          </div>
+        </div>
+
+        <!-- Footer Tools -->
+        <div class="pt-5 border-t border-purple-100 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-medium text-ink-light">활용 툴 및 기술</span>
+          <div id="modal-tools" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="toast-box fixed bottom-6 left-1/2 z-50 px-5 py-3 rounded-lg bg-ink text-white text-sm font-medium border border-purple-500/40 flex items-center gap-2 shadow-lg">
+    <svg class="w-4 h-4 text-roseaccent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span id="toast-message" class="whitespace-nowrap">이메일이 복사되었습니다!</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================= -->
+  <script>
+    (function () {
+      /* -------------------------------------------------------
+         0. 캐릭터 사진 업로드 / 드래그 앤 드롭 / localStorage 유지
+      ------------------------------------------------------- */
+      const profileInput = document.getElementById('profile-upload');
+      const profileImg = document.getElementById('profile-image');
+      const profilePlaceholder = document.getElementById('profile-placeholder');
+      const portraitDropzone = document.getElementById('portrait-dropzone');
+      const portraitHoverOverlay = document.getElementById('portrait-hover-overlay');
+      const resetPhotoBtn = document.getElementById('reset-photo-btn');
+      const STORAGE_KEY = 'haneul_portfolio_character_photo';
+
+      function showUploadedPhoto(src, isUserUploaded) {
+        profileImg.src = src;
+        profileImg.classList.remove('hidden');
+        profilePlaceholder.classList.add('hidden');
+        portraitHoverOverlay.classList.remove('hidden');
+        if (isUserUploaded) {
+          resetPhotoBtn.classList.remove('hidden');
+        }
+      }
+
+      function showPlaceholderAvatar() {
+        profileImg.classList.add('hidden');
+        profilePlaceholder.classList.remove('hidden');
+        portraitHoverOverlay.classList.add('hidden');
+        resetPhotoBtn.classList.add('hidden');
+      }
+
+      // 1) localStorage에 저장된 사용자 사진 복원
+      const savedPhoto = localStorage.getItem(STORAGE_KEY);
+      if (savedPhoto) {
+        showUploadedPhoto(savedPhoto, true);
+      } else {
+        // 같은 폴더의 profile.png가 존재하는지 확인 후 로드 실패 시 기본 일러스트 유지
+        profileImg.addEventListener('load', () => {
+          if (!localStorage.getItem(STORAGE_KEY)) {
+            profileImg.classList.remove('hidden');
+            profilePlaceholder.classList.add('hidden');
+            portraitHoverOverlay.classList.remove('hidden');
+          }
+        });
+        profileImg.addEventListener('error', () => {
+          if (!localStorage.getItem(STORAGE_KEY)) {
+            showPlaceholderAvatar();
+          }
+        });
+      }
+
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          showUploadedPhoto(dataUrl, true);
+          try {
+            localStorage.setItem(STORAGE_KEY, dataUrl);
+          } catch (err) {
+            // 용량 초과 시 현재 세션 화면에는 정상 유지
+          }
+          showToast('캐릭터 사진이 적용되었습니다!');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      profileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        handleImageFile(file);
+      });
+
+      // 드롭존 클릭 시 파일 선택 창 열기
+      portraitDropzone.addEventListener('click', () => {
+        profileInput.click();
+      });
+
+      // 드래그 앤 드롭 업로드 지원
+      portraitDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        portraitDropzone.classList.add('ring-2', 'ring-roseaccent');
+      });
+
+      portraitDropzone.addEventListener('dragleave', () => {
+        portraitDropzone.classList.remove('ring-2', 'ring-roseaccent');
+      });
+
+      portraitDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        portraitDropzone.classList.remove('ring-2', 'ring-roseaccent');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        handleImageFile(file);
+      });
+
+      // 사진 초기화 버튼
+      resetPhotoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        localStorage.removeItem(STORAGE_KEY);
+        profileInput.value = '';
+        profileImg.src = 'profile.png';
+        showPlaceholderAvatar();
+      });
+
+      /* -------------------------------------------------------
+         1. 프로젝트 상세 모달창 (3개 카드 각각 다른 내용)
+      ------------------------------------------------------- */
+      const projectsData = [
+        {
+          category: 'CASE 01 · UX Renewal & Funnel Optimization',
+          title: '2030 청년 취업 지원 플랫폼 리뉴얼 기획',
+          period: '2025.03 - 2025.06',
+          role: '서비스 기획 리드 · 퍼널 분석 및 화면 설계(SB)',
+          process: 'GA4 사용자 행동 데이터와 히트맵 분석을 통해 신청 3단계에서 서류 입력 복잡도로 인한 이탈이 집중됨을 확인했습니다. 이를 해결하기 위해 필수 입력 항목을 최소화하고 공고 맞춤 필터링 및 단계별 진행률 UI를 적용한 리뉴얼 화면을 Figma로 설계·배포했습니다.',
+          metrics: [
+            { label: '이탈률 감소', value: '32% 감소' },
+            { label: '신청 완료율', value: '1.8배 상승' },
+            { label: '평균 신청 시간', value: '4분 → 1.8분' }
+          ],
+          takeaway: '사용자가 포기하는 지점은 기능 부족이 아니라 인지적 피로도에서 비롯됨을 확인했습니다. 정량 데이터로 병목 구간을 좁히고 가설을 검증하는 UX 개선 사이클의 중요성을 체득했습니다.',
+          tools: ['Figma', 'Google Analytics 4', 'Notion', 'Slack']
+        },
+        {
+          category: 'CASE 02 · AI Product MVP',
+          title: 'AI 기반 학습 코칭 챗봇 MVP 설계 및 런칭',
+          period: '2024.11 - 2025.02',
+          role: '프로덕트 기획(PM) · AI 프롬프트 설계 및 MVP 운영',
+          process: '수험생·취준생 대상 인터뷰를 통해 "계획은 세우지만 피드백 부재로 작심삼일에 그친다"는 핵심 페인포인트를 도출했습니다. Google AI Studio로 개인별 학습 패턴과 취약 과목을 진단해 일일 루틴을 조정해 주는 코칭 페르소나를 설계하고, 개발팀과 함께 4주 만에 MVP를 런칭했습니다.',
+          metrics: [
+            { label: '초기 사용자', value: '2,400명 확보' },
+            { label: '사용자 만족도', value: '4.7 / 5.0' },
+            { label: '7일 리텐션', value: '42% 기록' }
+          ],
+          takeaway: '생성형 AI 서비스는 모델 성능 자체보다 사용자의 맥락을 정확히 반영한 질문 흐름과 가드레일 설계가 핵심 경쟁력임을 배웠습니다. 빠른 MVP 검증을 통해 시장 반응을 즉각 제품에 반영하는 역량을 길렀습니다.',
+          tools: ['Google AI Studio', 'Figma', 'Notion', 'Google Analytics 4']
+        },
+        {
+          category: 'CASE 03 · Workflow Automation',
+          title: '소상공인 매장 예약 알림 자동화 서비스 기획',
+          period: '2024.07 - 2024.10',
+          role: '서비스 기획 · 자동화 워크플로우 및 정책 설계',
+          process: '예약 고객의 단순 망각으로 노쇼 손실을 겪는 소형 매장 점주 15명을 조사한 뒤, 수기 문자 발송을 대체하는 자동화 알림 시나리오를 설계했습니다. 예약 확정·방문 전일·당일 2시간 전 시점별 리마인드와 원클릭 일정 변경 플로우를 구축하고 점주용 Slack 알림 리포트를 연동했습니다.',
+          metrics: [
+            { label: '매장 노쇼율', value: '45% 감소' },
+            { label: '예약 관리 공수', value: '주 5시간 절감' },
+            { label: '사전 취소 재예약', value: '68% 전환' }
+          ],
+          takeaway: '실무에서 가장 환영받는 기획은 화려한 기능보다 사용자의 반복 노동을 실질적으로 줄여주는 자동화임을 깨달았습니다. 고객의 현장 운영 맥락에 밀착한 정책 설계의 가치를 배웠습니다.',
+          tools: ['Notion', 'Slack', 'Google AI Studio', 'Figma']
+        }
+      ];
+
+      const modal = document.getElementById('project-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTitle = document.getElementById('modal-title');
+      const modalPeriod = document.getElementById('modal-period');
+      const modalRole = document.getElementById('modal-role');
+      const modalMetrics = document.getElementById('modal-metrics');
+      const modalProcess = document.getElementById('modal-process');
+      const modalTakeaway = document.getElementById('modal-takeaway');
+      const modalTools = document.getElementById('modal-tools');
+      let lastFocusedEl = null;
+
+      function openModal(index) {
+        const data = projectsData[index];
+        if (!data) return;
+
+        lastFocusedEl = document.activeElement;
+        modalCategory.textContent = data.category;
+        modalTitle.textContent = data.title;
+        modalPeriod.textContent = data.period;
+        modalRole.textContent = data.role;
+        modalProcess.textContent = data.process;
+        modalTakeaway.textContent = data.takeaway;
+
+        modalMetrics.innerHTML = data.metrics.map((m) => `
+          <div class="text-center px-2 py-1">
+            <p class="text-[11px] font-medium text-ink-muted mb-1">${m.label}</p>
+            <p class="font-display text-base sm:text-lg font-extrabold text-brand tabular-nums">${m.value}</p>
+          </div>
+        `).join('');
+
+        modalTools.innerHTML = data.tools.map((t) => `
+          <span class="px-2.5 py-0.5 rounded bg-purple-50 border border-purple-200 text-xs font-medium text-ink-sub">${t}</span>
+        `).join('');
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeModalBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.querySelectorAll('.open-project-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute('data-project'));
+          openModal(idx);
+        });
+      });
+
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-project-card'));
+          openModal(idx);
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      /* -------------------------------------------------------
+         2. 이메일 원클릭 복사 + 토스트 알림 (file:// fallback 포함)
+      ------------------------------------------------------- */
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      const emailAddress = 'haneul.lee@example.com';
+      let toastTimer = null;
+      let btnLabelTimer = null;
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        if (message) {
+          toastMessage.textContent = message;
+        }
+        toast.classList.add('show');
+
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2500);
+      }
+
+      function fallbackCopyText(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      async function copyEmailToClipboard() {
+        let success = false;
+
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(emailAddress);
+            success = true;
+          } catch (err) {
+            success = fallbackCopyText(emailAddress);
+          }
+        } else {
+          success = fallbackCopyText(emailAddress);
+        }
+
+        if (success) {
+          clearTimeout(btnLabelTimer);
+          copyBtnLabel.textContent = '복사 완료!';
+          showToast('이메일이 복사되었습니다!');
+          btnLabelTimer = setTimeout(() => {
+            copyBtnLabel.textContent = '이메일 복사하기';
+          }, 2500);
+        }
+      }
+
+      copyBtn.addEventListener('click', copyEmailToClipboard);
+
+      /* -------------------------------------------------------
+         3. 부드러운 스크롤 & 모바일 메뉴 토글
+      ------------------------------------------------------- */
+      const navbar = document.getElementById('navbar');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      function toggleMobileMenu(forceClose) {
+        const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose === true ? false : isCurrentlyHidden;
+
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        iconOpen.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+        mobileBtn.setAttribute('aria-expanded', String(shouldOpen));
+        mobileBtn.setAttribute('aria-label', shouldOpen ? '메뉴 닫기' : '메뉴 열기');
+      }
+
+      mobileBtn.addEventListener('click', () => toggleMobileMenu());
+
+      document.querySelectorAll('a.smooth-scroll[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const targetId = anchor.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+
+          e.preventDefault();
+
+          if (!mobileMenu.classList.contains('hidden')) {
+            toggleMobileMenu(true);
+          }
+
+          const headerOffset = navbar ? navbar.offsetHeight : 64;
+          const targetTop = targetId === '#hero'
+            ? 0
+            : targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: 'smooth'
+          });
+        });
+      });
+
+      /* -------------------------------------------------------
+         4. 스크롤 등장 애니메이션 & 현재 섹션 메뉴 하이라이트
+      ------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let currentId = '';
+        const scrollY = window.scrollY + 140;
+        sections.forEach((sec) => {
+          if (scrollY >= sec.offsetTop) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const hrefId = link.getAttribute('href').replace('#', '');
+          if (hrefId === currentId) {
+            link.classList.add('text-brand', 'font-semibold');
+            link.classList.remove('text-ink-muted');
+          } else {
+            link.classList.remove('text-brand', 'font-semibold');
+            link.classList.add('text-ink-muted');
+          }
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
