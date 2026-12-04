@@ -157,9 +157,18 @@
 <body class="bg-white text-ink selection:bg-roseaccent selection:text-white">
 
   <!-- =========================================================
+       0. TOP MOTTO BANNER (웹사이트 최상단 포부 문구)
+  ========================================================= -->
+  <div class="bg-gradient-to-r from-brand via-purple-600 to-roseaccent text-white py-2.5 px-4 text-center">
+    <p class="editorial-container text-xs sm:text-sm font-semibold tracking-tight leading-relaxed">
+      모르는 것은 두려워하지 않고, 배운 것은 반드시 결과물로 증명하겠습니다.
+    </p>
+  </div>
+
+  <!-- =========================================================
        1. TOP NAVIGATION
   ========================================================= -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-sm border-b border-purple-100">
+  <header id="navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-purple-100">
     <div class="editorial-container h-16 flex items-center justify-between">
       <!-- Logo -->
       <a href="#hero" class="smooth-scroll font-display font-bold text-base sm:text-lg tracking-tight text-ink flex items-center gap-2.5 group">
@@ -206,7 +215,7 @@
     <!-- =========================================================
          2. HERO SECTION (Large Applicant Name + Character Photo Slot)
     ========================================================= -->
-    <section id="hero" class="pt-28 pb-24 md:pt-36 md:pb-32 border-b border-purple-100 bg-gradient-to-b from-white via-white to-roseaccent-light/30">
+    <section id="hero" class="pt-14 pb-24 md:pt-20 md:pb-32 border-b border-purple-100 bg-gradient-to-b from-white via-white to-roseaccent-light/30">
       <div class="editorial-container">
         <!-- Top Meta Bar -->
         <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-purple-100">
@@ -303,44 +312,30 @@
                 <!-- Uploaded / Local Image -->
                 <img id="profile-image" src="profile.png" alt="이하늘 캐릭터 프로필 사진" class="hidden w-full h-full object-contain object-center bg-white" />
 
-                <!-- Fallback Editorial Character Illustration (Shown until user uploads photo or places profile.png) -->
+                <!-- Fallback Editorial Character Illustration -->
                 <div id="profile-placeholder" class="flex flex-col items-center justify-center text-center px-6 py-4">
-                  <!-- Custom Illustrated Character Avatar SVG matching user's persona -->
                   <svg class="w-40 h-44 drop-shadow-sm" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <!-- Soft Pink/Purple Backdrop Circle -->
                     <circle cx="90" cy="96" r="72" fill="url(#avatarBg)" />
-                    <!-- Hair Back (Bob cut) -->
                     <path d="M46 84C44 50 64 30 90 30C116 30 136 50 134 84C133 102 140 116 144 122C132 128 124 126 118 122H62C56 126 48 128 36 122C40 116 47 102 46 84Z" fill="#1E1B2E"/>
-                    <!-- Blazer & Inner Top -->
                     <path d="M40 190C43 154 62 140 90 140C118 140 137 154 140 190H40Z" fill="#232B4E"/>
                     <path d="M74 140L90 176L106 140H74Z" fill="#FFFFFF"/>
-                    <!-- Lapels -->
                     <path d="M70 140L84 176L63 166L70 140Z" fill="#1A213D"/>
                     <path d="M110 140L96 176L117 166L110 140Z" fill="#1A213D"/>
-                    <!-- Lapel Mic -->
                     <circle cx="110" cy="162" r="3" fill="#0F172A"/>
                     <path d="M110 165V170" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
-                    <!-- Neck -->
                     <rect x="81" y="122" width="18" height="22" rx="8" fill="#FCD5C5"/>
-                    <!-- Face -->
                     <path d="M56 82C56 58 70 44 90 44C110 44 124 58 124 82C124 106 110 126 90 126C70 126 56 106 56 82Z" fill="#FFE0D1"/>
-                    <!-- Cheek Blush -->
                     <ellipse cx="68" cy="96" rx="6" ry="3.5" fill="#F472B6" fill-opacity="0.35"/>
                     <ellipse cx="112" cy="96" rx="6" ry="3.5" fill="#F472B6" fill-opacity="0.35"/>
-                    <!-- Bangs -->
                     <path d="M53 76C54 50 72 38 92 38C112 38 126 52 127 74C116 62 104 54 94 52C82 64 68 70 53 76Z" fill="#1E1B2E"/>
-                    <!-- Eyes -->
                     <circle cx="74" cy="84" r="5" fill="#2E1A16"/>
                     <circle cx="75.5" cy="82.5" r="1.6" fill="#FFFFFF"/>
                     <circle cx="106" cy="84" r="5" fill="#2E1A16"/>
                     <circle cx="107.5" cy="82.5" r="1.6" fill="#FFFFFF"/>
-                    <!-- Round Glasses -->
                     <circle cx="74" cy="84" r="12.5" stroke="#334155" stroke-width="2.2"/>
                     <circle cx="106" cy="84" r="12.5" stroke="#334155" stroke-width="2.2"/>
                     <path d="M86.5 83.5C88.5 81.5 91.5 81.5 93.5 83.5" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
-                    <!-- Smile -->
                     <path d="M80 105C85 110 95 110 100 105" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round"/>
-                    <!-- Hand & Pen -->
                     <path d="M72 174C72 168 79 164 87 166L96 170C99 172 99 178 94 180L78 182C74 182 72 178 72 174Z" fill="#FFE0D1"/>
                     <path d="M86 174L114 156" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
                     <path d="M114 156L119 153" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
@@ -1042,12 +1037,10 @@
         resetPhotoBtn.classList.add('hidden');
       }
 
-      // 1) localStorage에 저장된 사용자 사진 복원
       const savedPhoto = localStorage.getItem(STORAGE_KEY);
       if (savedPhoto) {
         showUploadedPhoto(savedPhoto, true);
       } else {
-        // 같은 폴더의 profile.png가 존재하는지 확인 후 로드 실패 시 기본 일러스트 유지
         profileImg.addEventListener('load', () => {
           if (!localStorage.getItem(STORAGE_KEY)) {
             profileImg.classList.remove('hidden');
@@ -1083,12 +1076,10 @@
         handleImageFile(file);
       });
 
-      // 드롭존 클릭 시 파일 선택 창 열기
       portraitDropzone.addEventListener('click', () => {
         profileInput.click();
       });
 
-      // 드래그 앤 드롭 업로드 지원
       portraitDropzone.addEventListener('dragover', (e) => {
         e.preventDefault();
         portraitDropzone.classList.add('ring-2', 'ring-roseaccent');
@@ -1105,7 +1096,6 @@
         handleImageFile(file);
       });
 
-      // 사진 초기화 버튼
       resetPhotoBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         localStorage.removeItem(STORAGE_KEY);
